@@ -190,7 +190,8 @@ function cook_string($str, $from_pandoc_format)
         1 => array('pipe', 'w'),  // stdout
     );
 
-    $proc = proc_open([ 'pandoc', '-f', $from_pandoc_format, '-t', 'html', '--toc', '--lua-filter=./pandoc-filter.lua' ], $descriptorspec, $pipes);
+    # !!! FIXME: added wgsl.xml until pandoc catches up.
+    $proc = proc_open([ 'pandoc', '-f', $from_pandoc_format, '-t', 'html', '--toc', '--lua-filter=./pandoc-filter.lua', '--syntax-definition=./wgsl.xml' ], $descriptorspec, $pipes);
 
     $retval = '';
     if (is_resource($proc)) {
