@@ -53,6 +53,11 @@ code {
     "Liberation Mono", monospace;
 }
 
+pre:not([class]) {
+  background: #f6f8fa;
+  padding: 16px;
+}
+
 table {
   border: 1px solid #808080;
   border-collapse: collapse;
@@ -135,6 +140,10 @@ hr {
   }
 
   code {
+    background-color: #161b22;
+  }
+
+  pre:not([class]) {
     background-color: #161b22;
   }
 
